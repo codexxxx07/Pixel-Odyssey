@@ -1,0 +1,2307 @@
+[gd_scene load_steps=31 format=3 uid="uid://e65isqer82yk"]
+
+[ext_resource type="PackedScene" uid="uid://cfwhw7g7mm61a" path="res://scenes/player.tscn" id="1_rwgxs"]
+[ext_resource type="Script" uid="uid://c4h2ipvsdr75l" path="res://Scripts/world.gd" id="1_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://c2guyl6ycnd8g" path="res://Assets/sprites/spritesheet-tiles-default.png" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://d0txyb2uv2lyt" path="res://scenes/coins.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://ctyybyhqtjb5t" path="res://scenes/worm.tscn" id="5_jhx03"]
+[ext_resource type="PackedScene" uid="uid://dc7ar7sdcn4q8" path="res://scenes/bee.tscn" id="6_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://cywf44phipmjj" path="res://scenes/platform.tscn" id="8_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://bk1c0xqawj315" path="res://Assets/backgroundColorGrass.png" id="8_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://dxkx75ai7edn8" path="res://scenes/snail.tscn" id="9_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://cwqx1ldi2ag0o" path="res://scenes/water.tscn" id="9_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://d3hyunk2hpwft" path="res://scenes/spike.tscn" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://b8tgeh5mep70q" path="res://scenes/platformx.tscn" id="11_q5onr"]
+[ext_resource type="PackedScene" uid="uid://dc38qn36sdo7" path="res://scenes/platformxr.tscn" id="12_q5onr"]
+[ext_resource type="AudioStream" uid="uid://dlaie7o2fdxci" path="res://Sound/bg_music.mp3" id="14_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://djyi0y6i0u35e" path="res://scenes/kill_zone.tscn" id="15_xo05s"]
+[ext_resource type="PackedScene" uid="uid://ctp8ju5lxgslg" path="res://scenes/portal.tscn" id="16_dss4m"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wyf3"]
+texture = ExtResource("2_rwgxs")
+texture_region_size = Vector2i(65, 65)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+13:0/0 = 0
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+14:0/0 = 0
+14:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+15:0/0 = 0
+15:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+16:0/0 = 0
+16:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:1/0 = 0
+12:1/0 = 0
+12:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.5, -32.5, -32.5, -32.5, -32.5, 32.5, 32.5, 32.5)
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+16:6/0 = 0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -2.8223686, 0.5644722, -2.8223686, 32.5, -3.3868446, 32.5, 32.5, -32.5, 32.5)
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+12:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:7/0 = 0
+13:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:7/0 = 0
+14:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:7/0 = 0
+15:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:7/0 = 0
+16:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:8/0 = 0
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:8/0 = 0
+7:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:8/0 = 0
+8:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:8/0 = 0
+9:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:8/0 = 0
+10:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:8/0 = 0
+11:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:8/0 = 0
+12:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:8/0 = 0
+13:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:8/0 = 0
+14:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:8/0 = 0
+15:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:8/0 = 0
+16:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:9/0 = 0
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:9/0 = 0
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:9/0 = 0
+3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:9/0 = 0
+4:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:9/0 = 0
+5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:9/0 = 0
+6:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:9/0 = 0
+7:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:9/0 = 0
+8:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:9/0 = 0
+9:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:9/0 = 0
+10:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:9/0 = 0
+11:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:9/0 = 0
+12:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:9/0 = 0
+13:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:9/0 = 0
+14:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:9/0 = 0
+15:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:9/0 = 0
+16:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:10/0 = 0
+2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:10/0 = 0
+4:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:10/0 = 0
+5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:10/0 = 0
+6:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 3.9513168, -14.676323, 32.5, -0.564476, 32.5, 32.5, -32.5, 32.5)
+7:10/0 = 0
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, 0, -32.5, -1.1289482, -3.3868446, 12.982895, 32.5, 32.5, 32.5, 32.5, -32.5, 32.5)
+8:10/0 = 0
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:10/0 = 0
+9:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:10/0 = 0
+10:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:10/0 = 0
+11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:10/0 = 0
+12:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:10/0 = 0
+13:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:10/0 = 0
+14:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:10/0 = 0
+15:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:10/0 = 0
+16:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:11/0 = 0
+0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:11/0 = 0
+1:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:11/0 = 0
+2:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:11/0 = 0
+3:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:11/0 = 0
+4:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:11/0 = 0
+5:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:11/0 = 0
+6:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:11/0 = 0
+7:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:11/0 = 0
+8:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:11/0 = 0
+9:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:11/0 = 0
+10:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:11/0 = 0
+11:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:11/0 = 0
+12:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:11/0 = 0
+13:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:11/0 = 0
+14:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:11/0 = 0
+15:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:11/0 = 0
+16:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:12/0 = 0
+0:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:12/0 = 0
+1:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:12/0 = 0
+2:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:12/0 = 0
+3:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:12/0 = 0
+4:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:12/0 = 0
+5:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:12/0 = 0
+6:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:12/0 = 0
+7:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:12/0 = 0
+8:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:12/0 = 0
+9:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:12/0 = 0
+10:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:12/0 = 0
+11:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:12/0 = 0
+12:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:12/0 = 0
+13:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:12/0 = 0
+14:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:12/0 = 0
+15:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:12/0 = 0
+16:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:13/0 = 0
+0:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:13/0 = 0
+1:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:13/0 = 0
+2:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:13/0 = 0
+3:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:13/0 = 0
+4:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:13/0 = 0
+5:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:13/0 = 0
+6:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:13/0 = 0
+7:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:13/0 = 0
+8:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:13/0 = 0
+9:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:13/0 = 0
+10:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:13/0 = 0
+11:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:13/0 = 0
+12:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:13/0 = 0
+13:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:13/0 = 0
+14:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:13/0 = 0
+15:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:13/0 = 0
+16:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:14/0 = 0
+0:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:14/0 = 0
+1:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:14/0 = 0
+2:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:14/0 = 0
+3:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:14/0 = 0
+4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:14/0 = 0
+5:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:14/0 = 0
+6:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:14/0 = 0
+7:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:14/0 = 0
+8:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:14/0 = 0
+9:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:14/0 = 0
+10:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:14/0 = 0
+11:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:14/0 = 0
+12:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:14/0 = 0
+13:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:14/0 = 0
+14:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:14/0 = 0
+15:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:14/0 = 0
+16:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:15/0 = 0
+0:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:15/0 = 0
+1:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:15/0 = 0
+2:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:15/0 = 0
+3:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:15/0 = 0
+4:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:15/0 = 0
+5:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:15/0 = 0
+6:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:15/0 = 0
+7:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:15/0 = 0
+8:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:15/0 = 0
+9:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:15/0 = 0
+10:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:15/0 = 0
+11:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:15/0 = 0
+12:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:15/0 = 0
+13:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:15/0 = 0
+14:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:15/0 = 0
+15:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:15/0 = 0
+16:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+0:16/0 = 0
+0:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+1:16/0 = 0
+1:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+2:16/0 = 0
+2:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+3:16/0 = 0
+3:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+4:16/0 = 0
+4:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+5:16/0 = 0
+5:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+6:16/0 = 0
+6:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+7:16/0 = 0
+7:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+8:16/0 = 0
+8:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+9:16/0 = 0
+9:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+10:16/0 = 0
+10:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+11:16/0 = 0
+11:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+12:16/0 = 0
+12:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+13:16/0 = 0
+13:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+14:16/0 = 0
+14:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+15:16/0 = 0
+15:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+16:16/0 = 0
+16:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.5, -32.5, 0, -32.5, 32.5, -32.5, 32.5, 32.5, -32.5, 32.5)
+
+[sub_resource type="TileSet" id="TileSet_k0juu"]
+tile_size = Vector2i(65, 65)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_4wyf3")
+
+[sub_resource type="Animation" id="Animation_e3hyu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5000, 296)]
+}
+
+[sub_resource type="Animation" id="Animation_w7kh3"]
+resource_name = "move_platform"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5000, 296), Vector2(4832, 296)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5onr"]
+_data = {
+&"RESET": SubResource("Animation_e3hyu"),
+&"move_platform": SubResource("Animation_w7kh3")
+}
+
+[sub_resource type="Animation" id="Animation_7r4gi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4736, 232)]
+}
+
+[sub_resource type="Animation" id="Animation_4mrxx"]
+resource_name = "move_platform"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4736, 232), Vector2(4568, 232)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w7kh3"]
+_data = {
+&"RESET": SubResource("Animation_7r4gi"),
+&"move_platform": SubResource("Animation_4mrxx")
+}
+
+[sub_resource type="Animation" id="Animation_o8fc1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(13934, -344)]
+}
+
+[sub_resource type="Animation" id="Animation_jhx03"]
+resource_name = "move_platform"
+length = 3.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(13934, -344), Vector2(14234, -344)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xo05s"]
+_data = {
+&"RESET": SubResource("Animation_o8fc1"),
+&"move_platform": SubResource("Animation_jhx03")
+}
+
+[sub_resource type="Animation" id="Animation_dss4m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14714, -344)]
+}
+
+[sub_resource type="Animation" id="Animation_xo05s"]
+resource_name = "moving_platform"
+length = 3.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(14714, -344), Vector2(14426, -344)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7t5mc"]
+_data = {
+&"RESET": SubResource("Animation_dss4m"),
+&"moving_platform": SubResource("Animation_xo05s")
+}
+
+[node name="world" type="Node2D"]
+position = Vector2(304, 96)
+script = ExtResource("1_w7kh3")
+metadata/_edit_horizontal_guides_ = [-856.0]
+
+[node name="player" parent="." instance=ExtResource("1_rwgxs")]
+position = Vector2(-183, 116)
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(285, 277)
+tile_set = SubResource("TileSet_k0juu")
+format = 2
+layer_0/tile_data = PackedInt32Array(-4, 720897, 9, -3, 720897, 9, -2, 720897, 9, -1, 720897, 9, -65536, 720897, 9, -65535, 720897, 9, -65534, 720897, 9, -65533, 720897, 9, 65532, 655361, 12, 65533, 655361, 12, 65534, 655361, 12, 65535, 655361, 12, 0, 655361, 12, 1, 655361, 12, 2, 655361, 12, 3, 655361, 12, -65532, 720897, 9, -65531, 720897, 9, -65530, 720897, 9, -65529, 720897, 9, -65528, 720897, 9, -65527, 720897, 9, -65526, 720897, 9, 4, 655361, 12, 5, 655361, 12, 6, 655361, 12, 7, 655361, 12, 8, 655361, 12, 9, 655361, 12, 10, 655361, 12, 131068, 655361, 12, 131069, 655361, 12, 131070, 655361, 12, 131071, 655361, 12, 65536, 655361, 12, 65537, 655361, 12, 65538, 655361, 12, 65539, 655361, 12, 65540, 655361, 12, 65541, 655361, 12, 65542, 655361, 12, 65543, 655361, 12, 65544, 655361, 12, 65545, 655361, 12, 65546, 655361, 12, 131082, 655361, 12, 131081, 655361, 12, 131080, 655361, 12, 131079, 655361, 12, 131078, 655361, 12, 131077, 655361, 12, 131076, 655361, 12, 131075, 655361, 12, 131074, 655361, 12, 131073, 655361, 12, 131072, 655361, 12, 196607, 655361, 12, 196606, 655361, 12, 196605, 655361, 12, 196604, 655361, 12, -65525, 720897, 9, -65524, 720897, 9, -65523, 720897, 9, -65522, 720897, 9, -65521, 720897, 9, 11, 655361, 12, 65547, 655361, 12, 131083, 655361, 12, 12, 655361, 12, 13, 655361, 12, 14, 655361, 12, 15, 655361, 12, 65551, 655361, 12, 131087, 524289, 9, 131086, 655361, 12, 131085, 655361, 12, 131084, 655361, 12, 65548, 655361, 12, 65549, 655361, 12, 65550, 655361, 12, -196585, 196609, 10, -196584, 262145, 10, -196582, 786433, 9, -196581, 720897, 9, -196580, 720897, 9, -196579, 393217, 10, -196578, 458753, 10, -131046, 655361, 12, -131045, 655361, 12, -131044, 655361, 12, -131043, 655361, 12, -131042, 524289, 10, -131041, 393217, 10, -131040, 458753, 10, -262116, 851969, 10, 33, 786433, 9, 34, 720897, 9, 35, 720897, 9, 36, 720897, 9, 37, 720897, 9, 38, 720897, 9, 65574, 786433, 9, 65575, 720897, 9, 131111, 786433, 9, 65576, 720897, 9, 131112, 720897, 9, 131113, 720897, 9, 131114, 720897, 9, 196650, 720897, 9, 196651, 720897, 9, 196652, 720897, 9, -327652, 655361, 3, -65504, 983041, 1, 65568, 983041, 1, 32, 983041, 1, 131104, 983041, 1, -65503, 1048577, 6, 196640, 589825, 0, 196653, 720897, 9, 196654, 720897, 9, 131118, 524289, 0, -131021, 720897, 9, -131020, 720897, 9, -131019, 720897, 9, -131018, 720897, 9, -131017, 720897, 9, -131016, 720897, 9, -131015, 720897, 9, -131014, 720897, 9, -65485, 655361, 12, -65484, 655361, 12, -65483, 655361, 12, -65482, 655361, 12, -65481, 655361, 12, -65480, 655361, 12, -65479, 655361, 12, -65478, 655361, 12, 58, 655361, 12, 57, 655361, 12, 56, 655361, 12, 55, 655361, 12, 54, 655361, 12, 53, 655361, 12, 52, 655361, 12, 51, 655361, 12, 65587, 655361, 12, 65588, 655361, 12, 65589, 655361, 12, 65594, 655361, 12, 65593, 655361, 12, 65592, 655361, 12, 65591, 655361, 12, 65590, 655361, 12, -196557, 1048577, 6, -131013, 720897, 9, -131012, 720897, 9, -131011, 720897, 9, -131010, 720897, 9, -131009, 720897, 9, 59, 655361, 12, 60, 655361, 12, 61, 655361, 12, -65476, 655361, 12, -65477, 655361, 12, -65475, 655361, 12, -65474, 655361, 12, -65473, 655361, 12, 63, 655361, 12, 62, 655361, 12, 65599, 655361, 12, 65598, 655361, 12, 65597, 655361, 12, 65596, 655361, 12, 65595, 655361, 12, -65491, 65537, 1, 47, 1, 0, -131024, 1, 0, -131027, 524289, 3, 65612, 786433, 1, 65613, 786433, 1, 196655, 720897, 9, 196656, 720897, 9, 196657, 720897, 9, 196658, 720897, 9, 65617, 786433, 1, 65616, 786433, 1, 65620, 720897, 9, 65621, 720897, 9, 65622, 720897, 9, 65623, 720897, 9, 65624, 720897, 9, 65625, 720897, 9, 65626, 720897, 9, 88, 1, 0, 89, 1, 0, 90, 1, 0, 91, 1, 0, 92, 1, 0, -65447, 1, 0, -65446, 1, 0, -65445, 1, 0, -65444, 1, 0, -130982, 1, 0, -130981, 1, 0, -130980, 1, 0, -196517, 1, 0, -196516, 1, 0, -262052, 1, 0, 65627, 720897, 9, 65628, 720897, 9, 65629, 720897, 9, 65630, 720897, 9, 65631, 720897, 9, 97, 1, 0, 98, 1, 0, 99, 1, 0, 100, 1, 0, -65439, 1, 0, -65438, 1, 0, -65437, 1, 0, -130974, 1, 0, 65632, 720897, 9, 65633, 720897, 9, 65634, 720897, 9, 65635, 720897, 9, 65636, 720897, 9, -196511, 1, 0, -130975, 1, 0, 65637, 720897, 9, 65638, 720897, 9, 65639, 720897, 9, 65640, 720897, 9, 65641, 720897, 9, 65642, 720897, 9, 65643, 720897, 9, 65644, 720897, 9, 65645, 720897, 9, 65646, 720897, 9, 65647, 720897, 9, 65648, 720897, 9, 65649, 720897, 9, 65650, 720897, 9, 65651, 720897, 9, 65652, 720897, 9, 65653, 720897, 9, 65654, 720897, 9, 65655, 720897, 9, 65656, 720897, 9, 65657, 720897, 9, 65658, 720897, 9, 65659, 720897, 9, 65660, 720897, 9, 65661, 720897, 9, 65662, 720897, 9, 65663, 720897, 9, 65664, 720897, 9, 65665, 720897, 9, 65666, 720897, 9, 65667, 720897, 9, 65668, 720897, 9, -262047, 1, 0, -196510, 1, 0, -130973, 1, 0, -65436, 1, 0, 101, 1, 0, 111, 1, 0, 112, 1, 0, 113, 1, 0, 114, 1, 0, 115, 1, 0, -65421, 1, 0, -65422, 1, 0, -65423, 1, 0, -65424, 1, 0, -130959, 1, 0, -130958, 1, 0, -130957, 1, 0, -196494, 1, 0, -196493, 1, 0, -262029, 1, 0, -196488, 1, 0, -130952, 1, 0, -130951, 1, 0, -65415, 1, 0, -65416, 1, 0, -65414, 1, 0, 122, 1, 0, 121, 1, 0, 120, 1, 0, 123, 1, 0, 135, 1, 0, 136, 1, 0, 137, 1, 0, 138, 1, 0, -65398, 1, 0, -65399, 1, 0, -65400, 1, 0, -130935, 1, 0, -130934, 1, 0, -196470, 1, 0, -262024, 1, 0, -196487, 1, 0, -130950, 1, 0, -65413, 1, 0, 124, 1, 0, -65397, 1, 0, -130933, 1, 0, -196469, 1, 0, -262005, 1, 0, 144, 1, 0, -65392, 1, 0, -130928, 1, 0, -196464, 1, 0, -262000, 1, 0, -196463, 1, 0, -130927, 1, 0, -65391, 1, 0, 145, 1, 0, -130926, 1, 0, -65390, 1, 0, 146, 1, 0, -65389, 1, 0, 147, 1, 0, 148, 1, 0, 65669, 720897, 9, 65670, 720897, 9, 65671, 720897, 9, 65672, 720897, 9, 65673, 720897, 9, 65674, 720897, 9, 65675, 720897, 9, 65676, 720897, 9, 65677, 720897, 9, 65678, 720897, 9, 65679, 720897, 9, 65680, 720897, 9, 65681, 720897, 9, 65682, 720897, 9, 65683, 720897, 9, 65684, 720897, 9, 65689, 196609, 10, 65690, 262145, 10, -65380, 196609, 10, -65379, 262145, 10, -196449, 196609, 10, -196448, 262145, 10, -327518, 196609, 10, -327517, 262145, 10, -458587, 196609, 10, -458586, 262145, 10, -65519, 196609, 10, -65518, 262145, 10, -196589, 196609, 10, -196588, 262145, 10, 131156, 655361, 12, 131157, 655361, 12, 131158, 655361, 12, 196703, 655361, 12, 196701, 655361, 12, 196702, 655361, 12, 196704, 655361, 12, 196705, 655361, 12, 196706, 655361, 12, 131166, 655361, 12, 131167, 655361, 12, 131168, 655361, 12, 131169, 655361, 12, 131170, 655361, 12, 131165, 655361, 12, 131164, 655361, 12, 131163, 655361, 12, 131162, 655361, 12, 131161, 655361, 12, 131160, 655361, 12, 131159, 655361, 12, 196692, 655361, 12, 196693, 655361, 12, 196694, 655361, 12, 196695, 655361, 12, 196696, 655361, 12, 196697, 655361, 12, 196698, 655361, 12, 196699, 655361, 12, 196700, 655361, 12, 262228, 655361, 12, 262229, 655361, 12, 262230, 655361, 12, 262231, 655361, 12, 262232, 655361, 12, 262233, 655361, 12, 262234, 655361, 12, 262235, 655361, 12, 262236, 655361, 12, 262242, 655361, 12, 262241, 655361, 12, 262240, 655361, 12, 262237, 655361, 12, 262238, 655361, 12, 262239, 655361, 12, 262243, 655361, 12, 196707, 655361, 12, 131171, 655361, 12, 262256, 655361, 12, 196720, 655361, 12, 196721, 655361, 12, 131185, 655361, 12, 131184, 655361, 12, 131183, 655361, 12, 131182, 655361, 12, 131181, 655361, 12, 131180, 655361, 12, 131179, 655361, 12, 131178, 655361, 12, 131177, 655361, 12, 131176, 655361, 12, 131175, 655361, 12, 131174, 655361, 12, 131173, 655361, 12, 131172, 655361, 12, 196708, 655361, 12, 196709, 655361, 12, 196710, 655361, 12, 196711, 655361, 12, 196712, 655361, 12, 196713, 655361, 12, 196714, 655361, 12, 196715, 655361, 12, 196716, 655361, 12, 196717, 655361, 12, 196718, 655361, 12, 196719, 655361, 12, 262255, 655361, 12, 262249, 655361, 12, 262248, 655361, 12, 262247, 655361, 12, 262246, 655361, 12, 262245, 655361, 12, 262244, 655361, 12, 262250, 655361, 12, 262251, 655361, 12, 262252, 655361, 12, 262253, 655361, 12, 262254, 655361, 12, 131220, 655361, 12, 131219, 655361, 12, 131218, 655361, 12, 131217, 655361, 12, 131216, 655361, 12, 131215, 655361, 12, 131214, 655361, 12, 131213, 655361, 12, 131212, 655361, 12, 131211, 655361, 12, 131210, 655361, 12, 131209, 655361, 12, 131208, 655361, 12, 131207, 655361, 12, 131206, 655361, 12, 131205, 655361, 12, 131204, 655361, 12, 131203, 655361, 12, 131202, 655361, 12, 131201, 655361, 12, 131200, 655361, 12, 131199, 655361, 12, 131198, 655361, 12, 131197, 655361, 12, 131196, 655361, 12, 131195, 655361, 12, 131194, 655361, 12, 196730, 655361, 12, 196729, 655361, 12, 196728, 655361, 12, 196727, 655361, 12, 196726, 655361, 12, 131191, 655361, 12, 131192, 655361, 12, 131193, 655361, 12, 131190, 655361, 12, 131189, 655361, 12, 131188, 655361, 12, 131187, 655361, 12, 131186, 655361, 12, 196725, 655361, 12, 196724, 655361, 12, 196723, 655361, 12, 196722, 655361, 12, 262257, 655361, 12, 262258, 655361, 12, 262259, 655361, 12, 262260, 655361, 12, 262261, 655361, 12, 262262, 655361, 12, 262263, 655361, 12, 262264, 655361, 12, 262265, 655361, 12, 262266, 655361, 12, 196731, 655361, 12, 196732, 655361, 12, 262268, 655361, 12, 262267, 655361, 12, 262269, 655361, 12, 262270, 655361, 12, 262271, 655361, 12, 262272, 655361, 12, 262273, 655361, 12, 262274, 655361, 12, 262275, 655361, 12, 262276, 655361, 12, 262277, 655361, 12, 262278, 655361, 12, 262279, 655361, 12, 262280, 655361, 12, 196744, 655361, 12, 196745, 655361, 12, 196746, 655361, 12, 196747, 655361, 12, 196748, 655361, 12, 196749, 655361, 12, 196750, 655361, 12, 196751, 655361, 12, 196752, 655361, 12, 196753, 655361, 12, 196754, 655361, 12, 196755, 655361, 12, 196756, 655361, 12, 262291, 655361, 12, 262290, 655361, 12, 262289, 655361, 12, 196734, 655361, 12, 196733, 655361, 12, 196735, 655361, 12, 196736, 655361, 12, 196737, 655361, 12, 196738, 655361, 12, 196739, 655361, 12, 196742, 655361, 12, 196741, 655361, 12, 196740, 655361, 12, 196743, 655361, 12, 262281, 655361, 12, 262282, 655361, 12, 262283, 655361, 12, 262284, 655361, 12, 262285, 655361, 12, 262286, 655361, 12, 262287, 655361, 12, 262288, 655361, 12, 262292, 655361, 12, -262138, 1, 10, -131063, 917505, 1, -131062, 851969, 1, -131057, 917505, 1, -196545, 131073, 1, -196546, 131073, 1, -262081, 131073, 1, -262082, 131073, 1, -327617, 131073, 1, -196547, 131073, 1, 196603, 655361, 12, 131067, 655361, 12, 65531, 655361, 12, 131066, 655361, 12, -5, 720897, 9, 65530, 655361, 12, 196602, 655361, 12, -6, 720897, 9, -7, 720897, 9, -8, 720897, 9, -9, 720897, 9, 65527, 655361, 12, 65528, 655361, 12, 65529, 655361, 12, 131065, 655361, 12, 131064, 655361, 12, 131063, 655361, 12, 196599, 655361, 12, 196600, 655361, 12, 196601, 655361, 12, 262135, 655361, 12, 262136, 655361, 12, 262137, 655361, 12, 262139, 655361, 12, 262138, 655361, 12, 262140, 655361, 12, 262141, 655361, 12, 262142, 655361, 12, 262143, 655361, 12, 196608, 655361, 12, 196609, 655361, 12, 196610, 655361, 12, 196611, 655361, 12, 196612, 655361, 12, 196613, 655361, 12, 196614, 655361, 12, 196617, 655361, 12, 196616, 655361, 12, 196615, 655361, 12, 196620, 655361, 12, 196619, 655361, 12, 196618, 655361, 12, 196621, 655361, 12, 196622, 655361, 12, 196623, 655361, 12, -65545, 1, 3, -262139, 917505, 9, -196560, 1, 0, -393207, 917505, 9, -393206, 1, 10, -131070, 851969, 10, -262140, 1048577, 9, -393208, 1048577, 9, 139, 1, 0, -524118, 720897, 9, -524117, 720897, 9, -524116, 720897, 9, -524115, 720897, 9, -524114, 720897, 9, -524113, 720897, 9, -524112, 720897, 9, -524111, 720897, 9, -524110, 720897, 9, -524109, 720897, 9, -524108, 720897, 9, -655178, 393217, 8, -655176, 524289, 8, -655177, 458753, 8, -655168, 393217, 8, -655167, 458753, 8, -655166, 524289, 8, -786245, 589825, 1, -786244, 589825, 1, -786243, 589825, 1, -524091, 720897, 9, -524090, 720897, 9, -524089, 720897, 9, -524088, 720897, 9, -524087, 720897, 9, -524086, 720897, 9, -524085, 720897, 9, -524084, 720897, 9, -524083, 720897, 9, -524082, 720897, 9, -524081, 720897, 9, -524064, 720897, 9, -524063, 720897, 9, -524062, 720897, 9, -524061, 720897, 9, -524060, 720897, 9, -524059, 720897, 9, -524058, 720897, 9, -524057, 720897, 9, -524056, 720897, 9, -524055, 720897, 9, -524054, 720897, 9, -524053, 720897, 9, -524052, 720897, 9, -524051, 720897, 9, -524050, 720897, 9, -524049, 720897, 9, -524048, 720897, 9, -524047, 720897, 9, -524046, 720897, 9, -524045, 720897, 9, -524044, 720897, 9, -524043, 720897, 9, -524042, 720897, 9, -524041, 720897, 9, -524040, 720897, 9, -524039, 720897, 9, -589576, 917505, 6, -589588, 655361, 1, -655124, 655361, 1, -720660, 655361, 1, -589589, 655361, 1, -655125, 655361, 1, -589587, 655361, 1, -655123, 655361, 1, -589590, 655361, 1, -589586, 655361, 1, -720708, 983041, 1, -655172, 589825, 0, -458582, 655361, 12, -458581, 655361, 12, -458580, 655361, 12, -458579, 655361, 12, -458578, 655361, 12, -458577, 655361, 12, -458576, 655361, 12, -458575, 655361, 12, -458574, 655361, 12, -458573, 655361, 12, -458572, 655361, 12, -393036, 655361, 12, -393037, 655361, 12, -393038, 655361, 12, -393039, 655361, 12, -393040, 655361, 12, -393041, 655361, 12, -393042, 655361, 12, -393043, 655361, 12, -393044, 655361, 12, -393045, 655361, 12, -393046, 655361, 12, -327510, 655361, 12, -327509, 655361, 12, -327508, 655361, 12, -327507, 655361, 12, -327506, 655361, 12, -327505, 655361, 12, -327504, 655361, 12, -327503, 655361, 12, -327502, 655361, 12, -327501, 655361, 12, -327500, 655361, 12, -261964, 655361, 12, -196428, 655361, 12, -196429, 655361, 12, -196430, 655361, 12, -196431, 655361, 12, -196432, 655361, 12, -196433, 655361, 12, -196434, 655361, 12, -196435, 655361, 12, -196436, 655361, 12, -196437, 655361, 12, -196438, 655361, 12, -261974, 655361, 12, -261973, 655361, 12, -261972, 655361, 12, -261971, 655361, 12, -261970, 655361, 12, -261969, 655361, 12, -261968, 655361, 12, -261967, 655361, 12, -261966, 655361, 12, -261965, 655361, 12, -458555, 655361, 12, -393019, 655361, 12, -327483, 655361, 12, -261947, 655361, 12, -196411, 655361, 12, -196410, 655361, 12, -196409, 655361, 12, -196408, 655361, 12, -196407, 655361, 12, -196406, 655361, 12, -196405, 655361, 12, -196404, 655361, 12, -196403, 655361, 12, -196402, 655361, 12, -196401, 655361, 12, -261937, 655361, 12, -327473, 655361, 12, -393009, 655361, 12, -458545, 655361, 12, -458546, 655361, 12, -458547, 655361, 12, -458548, 655361, 12, -458549, 655361, 12, -458550, 655361, 12, -458551, 655361, 12, -458552, 655361, 12, -458553, 655361, 12, -458554, 655361, 12, -393016, 655361, 12, -393017, 655361, 12, -393018, 655361, 12, -327482, 655361, 12, -327481, 655361, 12, -327480, 655361, 12, -327479, 655361, 12, -327478, 655361, 12, -327477, 655361, 12, -327476, 655361, 12, -327475, 655361, 12, -327474, 655361, 12, -261938, 655361, 12, -393011, 655361, 12, -393012, 655361, 12, -393013, 655361, 12, -393014, 655361, 12, -393015, 655361, 12, -261946, 655361, 12, -261945, 655361, 12, -261944, 655361, 12, -261943, 655361, 12, -261942, 655361, 12, -261941, 655361, 12, -261940, 655361, 12, -261939, 655361, 12, -393010, 655361, 12, -458528, 655361, 12, -392992, 655361, 12, -327456, 655361, 12, -261920, 655361, 12, -196384, 655361, 12, -196383, 655361, 12, -196382, 655361, 12, -196381, 655361, 12, -196380, 655361, 12, -196379, 655361, 12, -196378, 655361, 12, -196377, 655361, 12, -196376, 655361, 12, -196375, 655361, 12, -196374, 655361, 12, -196373, 655361, 12, -196372, 655361, 12, -196371, 655361, 12, -196370, 655361, 12, -196369, 655361, 12, -261905, 655361, 12, -261904, 655361, 12, -261903, 655361, 12, -196367, 655361, 12, -196368, 655361, 12, -327441, 655361, 12, -392977, 655361, 12, -458513, 655361, 12, -458514, 655361, 12, -458515, 655361, 12, -458516, 655361, 12, -458517, 655361, 12, -458518, 655361, 12, -458519, 655361, 12, -392984, 655361, 12, -392985, 655361, 12, -392986, 655361, 12, -392987, 655361, 12, -392988, 655361, 12, -458524, 655361, 12, -458525, 655361, 12, -458526, 655361, 12, -458527, 655361, 12, -392991, 655361, 12, -392990, 655361, 12, -392989, 655361, 12, -327453, 655361, 12, -327454, 655361, 12, -327455, 655361, 12, -261919, 655361, 12, -261918, 655361, 12, -261917, 655361, 12, -261916, 655361, 12, -261915, 655361, 12, -261914, 655361, 12, -261913, 655361, 12, -261912, 655361, 12, -261911, 655361, 12, -261910, 655361, 12, -261909, 655361, 12, -261908, 655361, 12, -261907, 655361, 12, -261906, 655361, 12, -327442, 655361, 12, -392978, 655361, 12, -392979, 655361, 12, -392980, 655361, 12, -392981, 655361, 12, -392982, 655361, 12, -392983, 655361, 12, -327445, 655361, 12, -327444, 655361, 12, -327443, 655361, 12, -327446, 655361, 12, -327447, 655361, 12, -327448, 655361, 12, -327449, 655361, 12, -327450, 655361, 12, -327451, 655361, 12, -327452, 655361, 12, -458523, 655361, 12, -458522, 655361, 12, -458521, 655361, 12, -458520, 655361, 12, -458512, 655361, 12, -392976, 655361, 12, -392975, 655361, 12, -327439, 655361, 12, -458511, 655361, 12, -327440, 655361, 12, -458510, 655361, 12, -392974, 655361, 12, -392973, 655361, 12, -458509, 655361, 12, -458508, 655361, 12, -458507, 655361, 12, -458506, 655361, 12, -458505, 655361, 12, -458504, 655361, 12, -458503, 655361, 12, -392967, 655361, 12, -327431, 655361, 12, -261895, 655361, 12, -196359, 655361, 12, -196360, 655361, 12, -196361, 655361, 12, -196362, 655361, 12, -261899, 655361, 12, -261900, 655361, 12, -261901, 655361, 12, -261902, 655361, 12, -196366, 655361, 12, -196365, 655361, 12, -196364, 655361, 12, -196363, 655361, 12, -327435, 655361, 12, -392971, 655361, 12, -392972, 655361, 12, -327436, 655361, 12, -327437, 655361, 12, -327438, 655361, 12, -392970, 655361, 12, -392969, 655361, 12, -392968, 655361, 12, -327432, 655361, 12, -261896, 655361, 12, -261897, 655361, 12, -327433, 655361, 12, -327434, 655361, 12, -261898, 655361, 12, -130902, 655361, 12, -130901, 655361, 12, -130900, 655361, 12, -130899, 655361, 12, -130898, 655361, 12, -130897, 655361, 12, -130896, 655361, 12, -130893, 655361, 12, -130892, 655361, 12, -130894, 655361, 12, -130895, 655361, 12, -130875, 655361, 12, -130874, 655361, 12, -130873, 655361, 12, -130872, 655361, 12, -130871, 655361, 12, -130870, 655361, 12, -130869, 655361, 12, -130868, 655361, 12, -130867, 655361, 12, -130866, 655361, 12, -130865, 655361, 12, -130848, 655361, 12, -130847, 655361, 12, -130846, 655361, 12, -130845, 655361, 12, -130844, 655361, 12, -130843, 655361, 12, -130842, 655361, 12, -130841, 655361, 12, -130840, 655361, 12, -130839, 655361, 12, -130836, 655361, 12, -130835, 655361, 12, -130834, 655361, 12, -130833, 655361, 12, -130832, 655361, 12, -130831, 655361, 12, -130830, 655361, 12, -130829, 655361, 12, -130828, 655361, 12, -130837, 655361, 12, -130838, 655361, 12, -130823, 655361, 12, -130824, 655361, 12, -130825, 655361, 12, -130826, 655361, 12, -130827, 655361, 12, 393207, 655361, 12, 393208, 655361, 12, 393209, 655361, 12, 393210, 655361, 12, 393211, 655361, 12, 327671, 655361, 12, 327672, 655361, 12, 327673, 655361, 12, 327674, 655361, 12, 327675, 655361, 12, 327676, 655361, 12, 327677, 655361, 12, 393214, 655361, 12, 393215, 655361, 12, 327680, 655361, 12, 262144, 655361, 12, 327679, 655361, 12, 327678, 655361, 12, 393213, 655361, 12, 393212, 655361, 12, 327681, 655361, 12, 327682, 655361, 12, 262145, 655361, 12, 262146, 655361, 12, 262147, 655361, 12, 262148, 655361, 12, 262149, 655361, 12, 262150, 655361, 12, 262151, 655361, 12, 262152, 655361, 12, 262153, 655361, 12, 262154, 655361, 12, 262155, 655361, 12, 262156, 655361, 12, 262157, 655361, 12, 262158, 655361, 12, 262159, 655361, 12, 327695, 655361, 12, 327694, 655361, 12, 327693, 655361, 12, 327692, 655361, 12, 327691, 655361, 12, 327690, 655361, 12, 327689, 655361, 12, 327688, 655361, 12, 327687, 655361, 12, 327686, 655361, 12, 327685, 655361, 12, 327684, 655361, 12, 327683, 655361, 12, 327769, 655361, 12, 327764, 655361, 12, 393300, 655361, 12, 458836, 655361, 12, 458837, 655361, 12, 393301, 655361, 12, 327765, 655361, 12, 327766, 655361, 12, 327767, 655361, 12, 327768, 655361, 12, 393303, 655361, 12, 393302, 655361, 12, 458838, 655361, 12, 458839, 655361, 12, 458840, 655361, 12, 458841, 655361, 12, 458842, 655361, 12, 458843, 655361, 12, 458844, 655361, 12, 458845, 655361, 12, 458846, 655361, 12, 458847, 655361, 12, 458848, 655361, 12, 458849, 655361, 12, 458850, 655361, 12, 458851, 655361, 12, 458852, 655361, 12, 458853, 655361, 12, 458854, 655361, 12, 458855, 655361, 12, 458856, 655361, 12, 458857, 655361, 12, 458858, 655361, 12, 458859, 655361, 12, 458860, 655361, 12, 458861, 655361, 12, 458862, 655361, 12, 458863, 655361, 12, 458864, 655361, 12, 458865, 655361, 12, 393329, 655361, 12, 327793, 655361, 12, 327792, 655361, 12, 327791, 655361, 12, 327790, 655361, 12, 393326, 655361, 12, 393327, 655361, 12, 393328, 655361, 12, 393325, 655361, 12, 393324, 655361, 12, 327787, 655361, 12, 327786, 655361, 12, 327788, 655361, 12, 327789, 655361, 12, 393323, 655361, 12, 393322, 655361, 12, 393321, 655361, 12, 393320, 655361, 12, 393319, 655361, 12, 393318, 655361, 12, 393317, 655361, 12, 393316, 655361, 12, 393315, 655361, 12, 393314, 655361, 12, 393313, 655361, 12, 393312, 655361, 12, 393311, 655361, 12, 393310, 655361, 12, 393309, 655361, 12, 393308, 655361, 12, 393307, 655361, 12, 393306, 655361, 12, 393305, 655361, 12, 393304, 655361, 12, 327771, 655361, 12, 327772, 655361, 12, 327773, 655361, 12, 327770, 655361, 12, 327774, 655361, 12, 327775, 655361, 12, 327776, 655361, 12, 327777, 655361, 12, 327778, 655361, 12, 327779, 655361, 12, 327780, 655361, 12, 327781, 655361, 12, 327782, 655361, 12, 327783, 655361, 12, 327784, 655361, 12, 327785, 655361, 12, 458866, 655361, 12, 458867, 655361, 12, 458868, 655361, 12, 458869, 655361, 12, 458870, 655361, 12, 458871, 655361, 12, 393336, 655361, 12, 393337, 655361, 12, 393338, 655361, 12, 393339, 655361, 12, 393340, 655361, 12, 393341, 655361, 12, 393342, 655361, 12, 393343, 655361, 12, 393344, 655361, 12, 393345, 655361, 12, 393346, 655361, 12, 458883, 655361, 12, 458884, 655361, 12, 458885, 655361, 12, 458886, 655361, 12, 458887, 655361, 12, 458888, 655361, 12, 458889, 655361, 12, 458890, 655361, 12, 458891, 655361, 12, 393355, 655361, 12, 393356, 655361, 12, 393357, 655361, 12, 393358, 655361, 12, 393359, 655361, 12, 393360, 655361, 12, 393361, 655361, 12, 393362, 655361, 12, 393363, 655361, 12, 393364, 655361, 12, 458900, 655361, 12, 458899, 655361, 12, 458898, 655361, 12, 458897, 655361, 12, 458896, 655361, 12, 458895, 655361, 12, 458894, 655361, 12, 458893, 655361, 12, 458892, 655361, 12, 458882, 655361, 12, 458881, 655361, 12, 458880, 655361, 12, 458879, 655361, 12, 458878, 655361, 12, 458877, 655361, 12, 458876, 655361, 12, 458875, 655361, 12, 458874, 655361, 12, 458873, 655361, 12, 458872, 655361, 12, 393333, 655361, 12, 393332, 655361, 12, 393331, 655361, 12, 327795, 655361, 12, 327794, 655361, 12, 393330, 655361, 12, 327797, 655361, 12, 327798, 655361, 12, 327799, 655361, 12, 327800, 655361, 12, 327801, 655361, 12, 327796, 655361, 12, 393334, 655361, 12, 393335, 655361, 12, 327803, 655361, 12, 327802, 655361, 12, 327804, 655361, 12, 327805, 655361, 12, 327806, 655361, 12, 327807, 655361, 12, 327812, 655361, 12, 327811, 655361, 12, 327810, 655361, 12, 327809, 655361, 12, 327808, 655361, 12, 327813, 655361, 12, 393347, 655361, 12, 393348, 655361, 12, 393349, 655361, 12, 393350, 655361, 12, 327815, 655361, 12, 327816, 655361, 12, 327817, 655361, 12, 327814, 655361, 12, 393351, 655361, 12, 393352, 655361, 12, 327818, 655361, 12, 327819, 655361, 12, 393353, 655361, 12, 393354, 655361, 12, 327820, 655361, 12, 327821, 655361, 12, 327822, 655361, 12, 327823, 655361, 12, 327824, 655361, 12, 327825, 655361, 12, 327826, 655361, 12, 327827, 655361, 12, 327828, 655361, 12, -131069, 458753, 3, -131071, 458753, 3, -65542, 851969, 1, -393188, 720897, 3, 84, 851969, 1, 196659, 983041, 1, 262195, 983041, 1, 327731, 589825, 0, 131123, 524289, 0, -65498, 458753, 6, 40, 393217, 6, 65578, 458753, 6, -262118, 393217, 6, 102, 393217, 6, 125, 393217, 6, -589654, 917505, 1, -589653, 851969, 1, -589627, 458753, 3, -589617, 458753, 3, -589644, 458753, 3, -589600, 851969, 1, -589622, 458753, 6, -196556, 458753, 6, -589591, 458753, 3, -589585, 458753, 3, -589599, 917505, 1, -589577, 851969, 1, -589626, 458753, 3, -589618, 458753, 3, -589645, 458753, 3, -720665, 589825, 1, -720666, 589825, 1, -720667, 589825, 1, -851727, 589825, 1, -851726, 589825, 1, -851725, 589825, 1, -786190, 983041, 1, -720654, 589825, 0, -786193, 262145, 8, -65502, 458753, 3)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coins" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(3370, 252)
+
+[node name="Coins2" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(3440, 56)
+
+[node name="Coins3" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(6295, -8)
+
+[node name="Coins15" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(6373, -71)
+
+[node name="Coins16" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(6464, -103)
+
+[node name="Coins17" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(6556, -71)
+
+[node name="Coins18" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(7863, -71)
+
+[node name="Coins19" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(7953, -103)
+
+[node name="Coins20" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(8044, -71)
+
+[node name="Coins21" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(9418, -71)
+
+[node name="Coins22" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(9508, -103)
+
+[node name="Coins23" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(9599, -71)
+
+[node name="Coins4" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(6624, -8)
+
+[node name="Coins5" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(7792, -8)
+
+[node name="Coins6" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(9352, -8)
+
+[node name="Coins7" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(9672, -8)
+
+[node name="Coins8" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(8112, -8)
+
+[node name="Coins9" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(641, -8)
+
+[node name="Coins10" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(705, -8)
+
+[node name="Coins11" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(577, -8)
+
+[node name="Coins12" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(901, -136)
+
+[node name="Coins13" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(965, -136)
+
+[node name="Coins14" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(837, -136)
+
+[node name="Coins24" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(12472, -523)
+
+[node name="Coins25" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(12539, -523)
+
+[node name="Coins26" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(12604, -523)
+
+[node name="Coins27" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(15980, -590)
+
+[node name="Coins28" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(16047, -590)
+
+[node name="Coins29" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(16112, -590)
+
+[node name="Coins45" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(15201, -458)
+
+[node name="Coins46" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(15268, -458)
+
+[node name="Coins47" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(15333, -458)
+
+[node name="Coins30" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(13895, -400)
+
+[node name="Coins31" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(13957, -400)
+
+[node name="Coins32" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14020, -400)
+
+[node name="Coins33" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14083, -510)
+
+[node name="Coins34" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14145, -510)
+
+[node name="Coins35" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14208, -510)
+
+[node name="Coins36" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14268, -400)
+
+[node name="Coins37" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14330, -400)
+
+[node name="Coins38" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14393, -400)
+
+[node name="Coins39" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14454, -511)
+
+[node name="Coins40" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14516, -511)
+
+[node name="Coins41" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14579, -511)
+
+[node name="Coins42" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14641, -400)
+
+[node name="Coins43" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14703, -400)
+
+[node name="Coins44" parent="Coins" instance=ExtResource("3_4wyf3")]
+position = Vector2(14766, -400)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Worm" parent="Enemies" instance=ExtResource("5_jhx03")]
+position = Vector2(4216, 115)
+
+[node name="Bee" parent="Enemies" instance=ExtResource("6_w7kh3")]
+position = Vector2(12014, -319)
+
+[node name="Bee2" parent="Enemies" instance=ExtResource("6_w7kh3")]
+position = Vector2(13773, -319)
+
+[node name="Snail" parent="Enemies" instance=ExtResource("9_7r4gi")]
+position = Vector2(7468, 318)
+
+[node name="Snail2" parent="Enemies" instance=ExtResource("9_7r4gi")]
+position = Vector2(9024, 318)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Spike" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(1872, 64)
+
+[node name="Spike2" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(3373, 456)
+
+[node name="Spike3" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(3437, 456)
+
+[node name="Spike4" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(3502, 456)
+
+[node name="Spike5" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(3565, 456)
+
+[node name="Spike6" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(5322, 326)
+
+[node name="Spike7" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(5582, 326)
+
+[node name="Spike8" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(6362, 327)
+
+[node name="Spike9" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(6427, 327)
+
+[node name="Spike10" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(6493, 327)
+
+[node name="Spike11" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(6557, 327)
+
+[node name="Spike12" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(7857, 325)
+
+[node name="Spike13" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(7922, 325)
+
+[node name="Spike14" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(7988, 325)
+
+[node name="Spike15" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(8052, 325)
+
+[node name="Spike16" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(9418, 320)
+
+[node name="Spike17" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(9483, 320)
+
+[node name="Spike18" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(9549, 320)
+
+[node name="Spike19" parent="Obstacles" instance=ExtResource("11_e3hyu")]
+position = Vector2(9613, 320)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, 138)
+motion_scale = Vector2(1, 0.5)
+motion_mirroring = Vector2(3184, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(1096, 29.999985)
+scale = Vector2(3.1171875, 1.71875)
+texture = ExtResource("8_7r4gi")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, 138)
+motion_scale = Vector2(1, 0.5)
+motion_mirroring = Vector2(3184, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+position = Vector2(1100, 1934.0002)
+scale = Vector2(3.1171875, -2.0012507)
+texture = ExtResource("8_7r4gi")
+
+[node name="Water" type="Node2D" parent="."]
+
+[node name="Water43" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14800, -208)
+scale = Vector2(1.8799219, 1.04)
+
+[node name="Water" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water2" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water3" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water4" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water5" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water6" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water7" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water8" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water9" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water10" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water11" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water12" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water13" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water14" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water15" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water16" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water17" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water18" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water19" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water20" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water21" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.001, -208)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water42" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water44" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water45" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water46" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water47" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water48" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water49" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water50" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water51" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water52" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water53" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water54" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water55" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water56" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water57" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water58" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water59" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water60" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water61" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water62" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, -153.99998)
+scale = Vector2(1, 1.04)
+
+[node name="Water63" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, -153.99998)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water64" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water65" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water66" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water67" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water68" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water69" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water70" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water71" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water72" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water73" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water74" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water75" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water76" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water77" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water78" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water79" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water80" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water81" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water82" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water83" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water84" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, -100)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water85" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water86" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water87" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water88" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water89" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water90" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water91" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water92" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water93" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water94" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water95" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water96" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water97" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water98" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water99" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water100" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water101" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water102" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water103" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water104" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water105" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, -46)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water106" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water107" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water108" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water109" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water110" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water111" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water112" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water113" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water114" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water115" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water116" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water117" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water118" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water119" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water120" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water121" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water122" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water123" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water124" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water125" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water126" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, 8)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water127" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water128" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water129" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water130" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water131" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water132" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water133" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water134" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water135" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water136" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water137" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water138" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water139" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water140" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water141" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water142" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water143" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water144" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water145" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water146" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water147" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, 62.000015)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water148" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water149" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water150" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water151" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water152" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water153" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water154" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water155" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water156" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water157" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water158" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water159" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water160" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water161" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water162" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water163" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water164" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water165" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water166" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water167" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water168" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, 115.00004)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water169" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12074, 168.00006)
+scale = Vector2(1, 1.04)
+
+[node name="Water170" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12122, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water171" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12170, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water172" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12218, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water173" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12266, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water174" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12314, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water175" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12362, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water176" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12407, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water177" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12455, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water178" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12503, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water179" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12551, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water180" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12599, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water181" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12647, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water182" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12695, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water183" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12743, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water184" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12791, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water185" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12839, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water186" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12887, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water187" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12935, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water188" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(12983, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water189" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13048.002, 168.00008)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water190" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water191" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water192" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water193" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water194" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water195" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water196" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water197" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water198" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water199" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water200" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water201" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water202" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water203" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water204" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water205" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water206" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water207" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water208" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water209" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, -154)
+scale = Vector2(1, 1.04)
+
+[node name="Water210" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, -154)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water211" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water212" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water213" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water214" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water215" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water216" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water217" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water218" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water219" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water220" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water221" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water222" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water223" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water224" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water225" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water226" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water227" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water228" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water229" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water230" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, -100)
+scale = Vector2(1, 1.04)
+
+[node name="Water231" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, -100)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water232" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water233" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water234" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water235" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water236" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water237" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water238" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water239" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water240" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water241" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water242" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water243" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water244" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water245" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water246" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water247" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water248" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water249" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water250" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water251" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, -46)
+scale = Vector2(1, 1.04)
+
+[node name="Water252" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, -46)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water253" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water254" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water255" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water256" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water257" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water258" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water259" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water260" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water261" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water262" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water263" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water264" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water265" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water266" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water267" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water268" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water269" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water270" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water271" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water272" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, 8)
+scale = Vector2(1, 1.04)
+
+[node name="Water273" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, 8)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water274" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water275" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water276" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water277" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water278" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water279" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water280" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water281" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water282" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water283" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water284" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water285" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water286" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water287" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water288" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water289" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water290" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water291" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water292" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water293" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, 62.000015)
+scale = Vector2(1, 1.04)
+
+[node name="Water294" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, 62.000015)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water295" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water296" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water297" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water298" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water299" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water300" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water301" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water302" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water303" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water304" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water305" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water306" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water307" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water308" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water309" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water310" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water311" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water312" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water313" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water314" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, 115.00004)
+scale = Vector2(1, 1.04)
+
+[node name="Water315" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, 115.00004)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water316" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, 168.00006)
+scale = Vector2(1, 1.04)
+
+[node name="Water317" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water318" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water319" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water320" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water321" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water322" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water323" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14162, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water324" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14210, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water325" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14258, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water326" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14306, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water327" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14354, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water328" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14402, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water329" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14450, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water330" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14498, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water331" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14546, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water332" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14594, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water333" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14642, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water334" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14690, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water335" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14738, 168.00008)
+scale = Vector2(1, 1.04)
+
+[node name="Water336" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14803.003, 168.00008)
+scale = Vector2(1.719922, 1.04)
+
+[node name="Water22" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13829, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water23" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13877, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water24" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13925, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water25" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(13973, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water26" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14021, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water27" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14069, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water28" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14117, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water29" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14163, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water30" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14211, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water31" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14259, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water32" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14307, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water33" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14355, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water34" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14403, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water35" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14451, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water36" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14499, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water37" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14547, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water38" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14595, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water39" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14643, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water40" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14691, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Water41" parent="Water" instance=ExtResource("9_w7kh3")]
+position = Vector2(14739, -208)
+scale = Vector2(1, 1.04)
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Platformy" parent="Platforms" instance=ExtResource("8_4mrxx")]
+position = Vector2(5000, 296)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platformy"]
+libraries = {
+&"": SubResource("AnimationLibrary_q5onr")
+}
+autoplay = "move_platform"
+
+[node name="Platformyr" parent="Platforms" instance=ExtResource("8_4mrxx")]
+position = Vector2(4736, 232)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platformyr"]
+libraries = {
+&"": SubResource("AnimationLibrary_w7kh3")
+}
+autoplay = "move_platform"
+
+[node name="platformx" parent="Platforms" instance=ExtResource("11_q5onr")]
+position = Vector2(13934, -344)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/platformx"]
+libraries = {
+&"": SubResource("AnimationLibrary_xo05s")
+}
+autoplay = "move_platform"
+
+[node name="platformxr" parent="Platforms" instance=ExtResource("12_q5onr")]
+position = Vector2(14714, -344)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/platformxr"]
+libraries = {
+&"": SubResource("AnimationLibrary_7t5mc")
+}
+autoplay = "moving_platform"
+
+[node name="BgMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_o8fc1")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
+
+[node name="KillZone" type="Node2D" parent="."]
+
+[node name="KillZone" parent="KillZone" instance=ExtResource("15_xo05s")]
+position = Vector2(1384, 768)
+
+[node name="Portals" type="Node2D" parent="."]
+
+[node name="Portal" parent="Portals" instance=ExtResource("16_dss4m")]
+position = Vector2(16502, -339)

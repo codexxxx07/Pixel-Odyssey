@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3hyunk2hpwft"]
+
+[ext_resource type="Script" uid="uid://dx4x4nnp6cd4v" path="res://Scripts/spike.gd" id="1_7a7y0"]
+[ext_resource type="Texture2D" uid="uid://c2guyl6ycnd8g" path="res://Assets/sprites/spritesheet-tiles-default.png" id="1_ljd5v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7a7y0"]
+size = Vector2(56, 34)
+
+[node name="Spike" type="Area2D"]
+script = ExtResource("1_7a7y0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ljd5v")
+region_enabled = true
+region_rect = Rect2(0, 480, 64, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_7a7y0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

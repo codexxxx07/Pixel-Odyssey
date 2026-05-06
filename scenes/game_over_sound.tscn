@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcni48nr5bg8v"]
+
+[ext_resource type="AudioStream" uid="uid://vl7y0wmfom0j" path="res://Sound/game_over.mp3" id="1_orqwv"]
+
+[node name="GameOverSound" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_orqwv")

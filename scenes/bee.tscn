@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://dc7ar7sdcn4q8"]
+
+[ext_resource type="Texture2D" uid="uid://d1itojtub7iua" path="res://Assets/sprites/spritesheet-enemies-default.png" id="1_1q2x0"]
+[ext_resource type="Script" uid="uid://ff7xr3i38vq3" path="res://Scripts/bee.gd" id="1_vie5o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vie5o"]
+atlas = ExtResource("1_1q2x0")
+region = Rect2(195, 0, 65, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogg2i"]
+atlas = ExtResource("1_1q2x0")
+region = Rect2(260, 0, 65, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf6nb"]
+atlas = ExtResource("1_1q2x0")
+region = Rect2(325, 0, 65, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oynbf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vie5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogg2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf6nb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oynbf"]
+radius = 28.284271
+
+[node name="Bee" type="Area2D"]
+script = ExtResource("1_vie5o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oynbf")
+autoplay = "default"
+frame_progress = 0.20150553
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_oynbf")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 6.5
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

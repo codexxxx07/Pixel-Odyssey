@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc38qn36sdo7"]
+
+[ext_resource type="Texture2D" uid="uid://c2guyl6ycnd8g" path="res://Assets/sprites/spritesheet-tiles-default.png" id="1_i3db0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c82bu"]
+size = Vector2(192, 48)
+
+[node name="platformxr" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_i3db0")
+region_enabled = true
+region_rect = Rect2(390, 520, 194, 55)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_c82bu")

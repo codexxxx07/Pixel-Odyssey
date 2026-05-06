@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://s4dw3shjvw4s"]
+
+[ext_resource type="Script" uid="uid://b35lcrsqexs4v" path="res://Scripts/game_over.gd" id="1_racf3"]
+[ext_resource type="FontFile" uid="uid://biufkptvrs0e7" path="res://Assets/GrapeSoda.ttf" id="1_wqhvx"]
+[ext_resource type="Texture2D" uid="uid://cm68774gnttb2" path="res://Assets/Pink.png" id="2_tbwuq"]
+[ext_resource type="AudioStream" uid="uid://vl7y0wmfom0j" path="res://Sound/game_over.mp3" id="4_7m3ot"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_racf3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -29.0
+offset_right = 43.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wqhvx")
+theme_override_font_sizes/font_size = 151
+text = "Game Over"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wqhvx")
+theme_override_font_sizes/font_size = 65
+text = "Restart"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(20, 20)
+texture = ExtResource("2_tbwuq")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(2, 0)
+scale = Vector2(2.2700372, 3.5760944)
+zoom = Vector2(2, 2)
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_7m3ot")
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]

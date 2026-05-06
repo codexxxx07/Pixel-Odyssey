@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://blup12lod7cbl"
+path="res://.godot/imported/SMB-Inspired Underground Theme.mp3-17a02232fc80feaea8b059510d727c06.mp3str"
+
+[deps]
+
+source_file="res://Sound/SMB-Inspired Underground Theme.mp3"
+dest_files=["res://.godot/imported/SMB-Inspired Underground Theme.mp3-17a02232fc80feaea8b059510d727c06.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

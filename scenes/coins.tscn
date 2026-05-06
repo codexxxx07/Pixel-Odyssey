@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://d0txyb2uv2lyt"]
+
+[ext_resource type="Texture2D" uid="uid://c2guyl6ycnd8g" path="res://Assets/sprites/spritesheet-tiles-default.png" id="1_0wmmx"]
+[ext_resource type="Script" uid="uid://ehlelbsrm0iq" path="res://Scripts/coins.gd" id="1_o4aag"]
+[ext_resource type="AudioStream" uid="uid://chlahqfy52jsd" path="res://Sound/coin.ogg" id="3_fxnh4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4aag"]
+atlas = ExtResource("1_0wmmx")
+region = Rect2(0, 130, 64, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxnh4"]
+atlas = ExtResource("1_0wmmx")
+region = Rect2(64, 130, 64, 65)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1asw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4aag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxnh4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hhy8l"]
+radius = 15.811388
+
+[node name="Coins" type="Area2D"]
+script = ExtResource("1_o4aag")
+
+[node name="AnimatableBody2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_s1asw")
+autoplay = "default"
+frame_progress = 0.8485456
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hhy8l")
+
+[node name="Collected" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fxnh4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

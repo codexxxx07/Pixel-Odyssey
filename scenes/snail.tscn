@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxkx75ai7edn8"]
+
+[ext_resource type="Texture2D" uid="uid://d1itojtub7iua" path="res://Assets/sprites/spritesheet-enemies-default.png" id="1_6lcqf"]
+[ext_resource type="Script" uid="uid://df5820i14ngbf" path="res://Scripts/snail.gd" id="1_oqbjf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqbjf"]
+atlas = ExtResource("1_6lcqf")
+region = Rect2(260, 399, 65, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5b1ba"]
+atlas = ExtResource("1_6lcqf")
+region = Rect2(325, 399, 65, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_er827"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqbjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5b1ba")
+}],
+"loop": true,
+"name": &"animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ymp48"]
+size = Vector2(60, 40)
+
+[node name="Snail" type="Area2D"]
+script = ExtResource("1_oqbjf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_er827")
+animation = &"animation"
+autoplay = "animation"
+frame_progress = 0.87444437
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_ymp48")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.2
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

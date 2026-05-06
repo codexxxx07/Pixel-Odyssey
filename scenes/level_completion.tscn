@@ -1,0 +1,148 @@
+[gd_scene load_steps=10 format=3 uid="uid://b7iage6o12o02"]
+
+[ext_resource type="Script" uid="uid://b0lqm6cfaix8e" path="res://Scripts/level_completion.gd" id="1_4ehpf"]
+[ext_resource type="Texture2D" uid="uid://cx0djg4ld5cl8" path="res://Assets/Green.png" id="1_5vmm0"]
+[ext_resource type="FontFile" uid="uid://biufkptvrs0e7" path="res://Assets/GrapeSoda.ttf" id="1_jmnah"]
+[ext_resource type="AudioStream" uid="uid://b8w6n1retd20f" path="res://Sound/victory.mp3" id="4_wbj8a"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ehpf"]
+texture = ExtResource("1_5vmm0")
+modulate_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vmm0"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ehpf"]
+bg_color = Color(0.63529414, 0.63529414, 0.63529414, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbj8a"]
+bg_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5vmm0"]
+
+[node name="LevelCompletion" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ehpf")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4ehpf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -105.0
+offset_right = 300.0
+offset_bottom = 277.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 26
+
+[node name="NextLevel" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(600, 110)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_jmnah")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vmm0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4ehpf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wbj8a")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5vmm0")
+text = "Next Level"
+
+[node name="PlayAgain" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(500, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_jmnah")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vmm0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4ehpf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wbj8a")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5vmm0")
+text = "Play Again"
+
+[node name="MainMenu" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(500, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_jmnah")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vmm0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4ehpf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wbj8a")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5vmm0")
+text = "Main Menu"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.0
+offset_top = 50.0
+offset_right = 135.0
+offset_bottom = 165.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 10
+theme_override_fonts/font = ExtResource("1_jmnah")
+theme_override_font_sizes/font_size = 101
+text = "LEVEL COMPLETED !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Victory" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_wbj8a")
+
+[connection signal="pressed" from="VBoxContainer/NextLevel" to="." method="_on_nextlevel_pressed"]
+[connection signal="pressed" from="VBoxContainer/PlayAgain" to="." method="_on_playagain_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_mainmenu_pressed"]

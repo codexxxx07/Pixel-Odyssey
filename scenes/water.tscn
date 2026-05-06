@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://cwqx1ldi2ag0o"]
+
+[ext_resource type="Script" uid="uid://bvp8mngtmeprk" path="res://Scripts/water.gd" id="1_s3811"]
+[ext_resource type="Texture2D" uid="uid://cu5oqvyncd8e3" path="res://Assets/Water+.png" id="2_p1n2c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewrsg"]
+atlas = ExtResource("2_p1n2c")
+region = Rect2(32, 0, 16, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiwy5"]
+atlas = ExtResource("2_p1n2c")
+region = Rect2(48, 0, 16, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgdjl"]
+atlas = ExtResource("2_p1n2c")
+region = Rect2(64, 0, 16, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5exq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewrsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiwy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgdjl")
+}],
+"loop": true,
+"name": &"animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pb3l"]
+size = Vector2(48, 48)
+
+[node name="Water" type="Area2D"]
+script = ExtResource("1_s3811")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_5exq1")
+animation = &"animation"
+autoplay = "animation"
+frame_progress = 0.27606577
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4pb3l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
